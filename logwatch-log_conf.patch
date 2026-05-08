@@ -1,5 +1,5 @@
---- ./conf/services/pureftpd.conf.org	Mon Nov  3 15:25:20 2003
-+++ ./conf/services/pureftpd.conf	Fri Nov  7 10:41:44 2003
+--- a/./conf/services/pureftpd.conf
++++ b/./conf/services/pureftpd.conf
 @@ -15,7 +15,7 @@
  Title = "pureftp"
  
@@ -9,7 +9,7 @@
  
  *OnlyService = pure-ftpd
  *RemoveHeaders =
-@@ -30,5 +30,5 @@
+@@ -30,6 +30,6 @@
  
  # How many connections did we get?
  # This only shows where it came from and how many per ip / host.

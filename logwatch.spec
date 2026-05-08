@@ -1,23 +1,19 @@
 Summary:	Analyzes system logs
 Summary(pl.UTF-8):	Logwatch - analizator logów systemowych
 Name:		logwatch
-Version:	7.5.3
+Version:	7.14
 Release:	1
 License:	MIT
 Group:		Applications/System
-Source0:	http://downloads.sourceforge.net/logwatch/%{name}-%{version}.tar.gz
-# Source0-md5:	8bcf3edc5a4687c8aad1b9c01e2be54b
-# https://po2.uni-stuttgart.de/~rusjako/logwatch/default.html
-Source1:	https://po2.uni-stuttgart.de/~rusjako/logwatch/%{name}-syslog-ng.tar.gz
-# Source1-md5:	2f834407b85080e8e6556d6182d245aa
-Source2:	%{name}.sysconfig
-Source3:	%{name}-cron.sh
-Source4:	%{name}.cron
-Source5:	%{name}.tmpwatch
+Source0:	https://downloads.sourceforge.net/logwatch/%{name}-%{version}.tar.gz
+# Source0-md5:	c7f6bb649d36be0b00ef710ea889f4b5
+Source1:	%{name}.sysconfig
+Source2:	%{name}-cron.sh
+Source3:	%{name}.cron
+Source4:	%{name}.tmpwatch
 Patch0:		%{name}-log_conf.patch
 Patch1:		%{name}-archives.patch
-Patch2:		%{name}-vsftpd.patch
-Patch3:		%{name}-exim.patch
+Patch2:		%{name}-exim.patch
 URL:		https://sourceforge.net/projects/logwatch
 BuildRequires:	rpm-perlprov
 Requires:	crondaemon
@@ -43,11 +39,10 @@ pocztą elektroniczną do administratora systemu. Logwatch jest łatwy w
 użyciu i może pracować na większości systemów.
 
 %prep
-%setup -q -a1
+%setup -q
 %patch -P0 -p1
 %patch -P1 -p1
 %patch -P2 -p1
-%patch -P3 -p1
 
 # cleanup backups after patching
 find '(' -name '*~' -o -name '*.orig' ')' -print0 | xargs -0 -r -l512 rm -f
@@ -55,7 +50,7 @@ find '(' -name '*~' -o -name '*.orig' ')' -print0 | xargs -0 -r -l512 rm -f
 %install
 rm -rf $RPM_BUILD_ROOT
 install -d $RPM_BUILD_ROOT{%{_logwatchconf}/{conf,scripts},/etc/{cron.d,sysconfig,tmpwatch}} \
-	$RPM_BUILD_ROOT{%{_sbindir},%{_mandir}/man{5,8},%{_logwatchdir}/{lib,default.conf},/var/cache/logwatch}
+	$RPM_BUILD_ROOT{%{_sbindir},%{_mandir}/man{1,5,8},%{_logwatchdir}/{lib,default.conf},/var/cache/logwatch}
 
 cp -p conf/logwatch.conf $RPM_BUILD_ROOT%{_logwatchconf}/conf
 cp -p conf/logwatch.conf $RPM_BUILD_ROOT%{_logwatchdir}/default.conf
@@ -72,21 +67,21 @@ cp -a conf/services $RPM_BUILD_ROOT%{_logwatchdir}/default.conf
 cp -a conf/logfiles $RPM_BUILD_ROOT%{_logwatchconf}/conf
 cp -a conf/logfiles $RPM_BUILD_ROOT%{_logwatchdir}/default.conf
 cp -a scripts $RPM_BUILD_ROOT%{_logwatchdir}
-cp -p logwatch-syslog-ng/syslog-ng.conf $RPM_BUILD_ROOT%{_logwatchconf}/conf/services
-cp -p logwatch-syslog-ng/syslog-ng $RPM_BUILD_ROOT%{_logwatchdir}/scripts/services
 
 mv $RPM_BUILD_ROOT%{_logwatchdir}/scripts/logwatch.pl $RPM_BUILD_ROOT%{_sbindir}/logwatch
 
 ln -sf %{_sbindir}/logwatch $RPM_BUILD_ROOT%{_logwatchdir}/scripts/logwatch.pl
 
-install -p %{SOURCE3} $RPM_BUILD_ROOT%{_sbindir}/logwatch-cron
-cp -p %{SOURCE2} $RPM_BUILD_ROOT/etc/sysconfig/%{name}
-cp -p %{SOURCE4} $RPM_BUILD_ROOT/etc/cron.d/logwatch
-cp -p %{SOURCE5} $RPM_BUILD_ROOT/etc/tmpwatch/%{name}.conf
+install -p %{SOURCE2} $RPM_BUILD_ROOT%{_sbindir}/logwatch-cron
+cp -p %{SOURCE1} $RPM_BUILD_ROOT/etc/sysconfig/%{name}
+cp -p %{SOURCE3} $RPM_BUILD_ROOT/etc/cron.d/logwatch
+cp -p %{SOURCE4} $RPM_BUILD_ROOT/etc/tmpwatch/%{name}.conf
 cp -p logwatch.8 $RPM_BUILD_ROOT%{_mandir}/man8
 cp -p logwatch.conf.5 $RPM_BUILD_ROOT%{_mandir}/man5
 cp -p override.conf.5 $RPM_BUILD_ROOT%{_mandir}/man5
 cp -p ignore.conf.5 $RPM_BUILD_ROOT%{_mandir}/man5
+cp -p amavis-logwatch.1 $RPM_BUILD_ROOT%{_mandir}/man1
+cp -p postfix-logwatch.1 $RPM_BUILD_ROOT%{_mandir}/man1
 
 %clean
 rm -rf $RPM_BUILD_ROOT
