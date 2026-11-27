@@ -1,12 +1,12 @@
 Summary:	Analyzes system logs
 Summary(pl.UTF-8):	Logwatch - analizator logów systemowych
 Name:		logwatch
-Version:	7.14
+Version:	7.15
 Release:	1
 License:	MIT
 Group:		Applications/System
 Source0:	https://downloads.sourceforge.net/logwatch/%{name}-%{version}.tar.gz
-# Source0-md5:	c7f6bb649d36be0b00ef710ea889f4b5
+# Source0-md5:	35c045844f19d513e86ac7b557aeb528
 Source1:	%{name}.sysconfig
 Source2:	%{name}-cron.sh
 Source3:	%{name}.cron
@@ -125,4 +125,4 @@ fi
 %attr(755,root,root) %{_sbindir}/logwatch
 %attr(755,root,root) %{_sbindir}/logwatch-cron
 %attr(750,root,root) %dir /var/cache/logwatch
-%{_mandir}/man[58]/*
+%{_mandir}/man[158]/*
